@@ -1,26 +1,51 @@
+// src/App.tsx
 import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { RootState } from './redux/store';
+import WelcomePage from './pages/WelcomePage';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+import HomePage from './pages/HomePage';
+import ProfilePage from './pages/ProfilePage';
 
-function App() {
+const App: React.FC = () => {
+  const user = useSelector((state: RootState) => state.auth.user);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        {/* Root route: redirect based on authentication */}
+        <Route 
+          path="/" 
+          element={user ? <Navigate to="/home" /> : <Navigate to="/welcome" />} 
+        />
+
+        {/* Public Welcome Page accessible to everyone */}
+        <Route path="/welcome" element={<WelcomePage />} />
+
+        {/* Public authentication routes */}
+        <Route 
+          path="/login" 
+          element={!user ? <LoginPage /> : <Navigate to="/home" />} 
+        />
+        <Route 
+          path="/register" 
+          element={!user ? <RegisterPage /> : <Navigate to="/home" />} 
+        />
+
+        {/* Protected routes: accessible only when logged in */}
+        <Route 
+          path="/home" 
+          element={user ? <HomePage /> : <Navigate to="/login" />} 
+        />
+        <Route 
+          path="/profile" 
+          element={user ? <ProfilePage /> : <Navigate to="/login" />} 
+        />
+      </Routes>
+    </Router>
   );
-}
+};
 
 export default App;

@@ -1,0 +1,35 @@
+{
+  "users": [
+    {
+      "id": "ef55",
+      "name": "Chris ",
+      "surname": "Swikelani",
+      "email": "swikelanic@gmail.com",
+      "password": "Swikelani@12",
+      "cell": "0718551389"
+    },
+    {
+      "id": "549e",
+      "name": "Aluwani",
+      "surname": "Magee",
+      "email": "aluwani@gmai.com",
+      "password": "Aluwani@12",
+      "cell": "0718551389"
+    },
+    {
+      "id": "1255",
+      "name": "Chris",
+      "surname": "Swikelani",
+      "email": "swikelani@gmail.com",
+      "cell": "0718551389",
+      "password": "Swikelani@12"
+    }
+  ],
+  "shoppingLists": [
+    {
+      "id": 1759405918433,
+      "name": "food",
+      "items": []
+    }
+  ]
+}
